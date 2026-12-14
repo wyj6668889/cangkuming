@@ -1,0 +1,292 @@
+:root {
+    --navy: #2563eb;
+    --orange: #f97316;
+    --ink: #222222;
+    --bg: #ffffff;
+    --img-hero:    url('https://images.pexels.com/photos/18048834/pexels-photo-18048834.jpeg?auto=compress&cs=tinysrgb&w=1600');
+    --img-course1: url('https://images.pexels.com/photos/7381786/pexels-photo-7381786.jpeg?auto=compress&cs=tinysrgb&w=800');
+    --img-course2: url('https://images.pexels.com/photos/24376862/pexels-photo-24376862.jpeg?auto=compress&cs=tinysrgb&w=800');
+    --img-course3: url('https://images.pexels.com/photos/8381615/pexels-photo-8381615.jpeg?auto=compress&cs=tinysrgb&w=800');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--ink);
+    background-color: var(--bg);
+    line-height: 1.6;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+}
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.section {
+    padding: 70px 0;
+}
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    background: linear-gradient(90deg, var(--orange), var(--navy));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* Hero首屏 */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: var(--img-hero);
+    background-size: cover;
+    background-position: center;
+}
+.hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(249, 115, 22,0.7), rgba(37, 99, 235,0.7));
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+.hero h1 {
+    font-size: 3.4rem;
+    margin-bottom: 14px;
+}
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 32px;
+}
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.btn {
+    padding: 12px 28px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+.btn.primary {
+    background: white;
+    color: var(--navy);
+}
+.btn.outline {
+    border: 2px solid white;
+    color: white;
+}
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+/* 关于我 */
+.about-wrap {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.05rem;
+}
+
+/* 课程卡片 */
+.course-card {
+    /* 原来的padding取消，文字用margin控制间距 */
+    padding: 0;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fff7f0, #f0f6ff);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  /* 顶部图片伪元素 */
+  .course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .course-card {
+    padding: 0;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fff7f0, #f0f6ff);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  /* 图片伪元素，自适应卡片宽度，高度固定，cover保证铺满不变形 */
+  .course-card::before {
+    content: "";
+    width: 100%;
+    height: clamp(140px, 20vw, 180px);
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0; /* 防止图片被压缩挤压文字 */
+  }
+  .course-card:nth-child(1)::before {
+    background-image: var(--img-course1);
+  }
+  .course-card:nth-child(2)::before {
+    background-image: var(--img-course2);
+  }
+  .course-card:nth-child(3)::before {
+    background-image: var(--img-course3);
+  }
+  .course-card h3 {
+    margin: 30px 22px 10px;
+    color: var(--navy);
+  }
+  .course-card p {
+    margin: 0 22px 30px;
+  }
+/* 统计模块 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 24px;
+    text-align: center;
+}
+.stat-item {
+    padding: 30px 10px;
+}
+.stat-num {
+    font-size: 2.2rem;
+    font-weight: bold;
+    background: linear-gradient(90deg, var(--orange), var(--navy));
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 8px;
+}
+
+/* 联系模块 */
+.contact-wrap {
+    text-align: center;
+    font-size: 1.1rem;
+}
+.contact-wrap p {
+    margin: 10px 0;
+}
+
+/* 移动端适配 <760px */
+@media (max-width:760px){
+    .course-grid,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero h1 {
+        font-size: 2.4rem;
+    }
+    .section {
+        padding: 50px 0;
+    }
+}
+ /* ---------------------------------------------------------
+     1. 顶部导航
+     --------------------------------------------------------- */
+     header {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(11, 42, 74, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .nav {
+        display: flex; align-items: center; justify-content: space-between;
+        height: 62px;
+      }
+      .logo {
+        display: flex; align-items: center; gap: 9px;
+        color: #fff; font-weight: 800; font-size: 16px; letter-spacing: 0.02em;
+      }
+      /* 纯 CSS 画的"车轮"标志 */
+      .logo-mark {
+        width: 26px; height: 26px; border-radius: 50%;
+        border: 3px solid var(--orange);
+        position: relative;
+      }
+      .logo-mark::after {
+        content: ""; position: absolute; inset: 5px;
+        border-radius: 50%; background: var(--orange); opacity: 0.65;
+      }
+      nav ul { display: flex; gap: 26px; list-style: none; }
+      nav a {
+        color: rgba(255, 255, 255, 0.82); text-decoration: none;
+        font-size: 14px; padding: 4px 0; border-bottom: 2px solid transparent;
+        transition: color 0.2s, border-color 0.2s;
+      }
+      nav a:hover { color: #fff; border-color: var(--orange); }
+
+      /* ---------------------------------------------------------
+   返回顶部按钮（默认藏着，往下滚 400px 才出现）
+   说明：CSS 只负责"长什么样"，什么时候出现由 JS 决定（加 .show 类名）
+   --------------------------------------------------------- */
+   .to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 50%;
+    font-size: 20px;
+    line-height: 1;
+    color: #fff;
+    background: var(--navy);
+    cursor: pointer;
+    z-index: 60;
+    box-shadow: 0 10px 24px rgba(11, 42, 74, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: none;
+}
+.to-top.show {
+    animation: fade-in-bottom 0.4s ease both;
+}
+.to-top:hover { background: var(--orange); }
+
+@keyframes fade-in-bottom {
+  from {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
